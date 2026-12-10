@@ -50,8 +50,8 @@ def validateInput(text):
 
 def saveResult(shape, area, filename):
     try:
-        file = open(filename, "a")            # "a" = append, keeps the old results
-        file.write(shape + ": " + str(round(area, 2)) + "\n")
+        file = open(filename, 'a')
+        file.write(shape + ': ' + str(round(area, 2)) + '\n')
         file.close()
         return 1
     except:
