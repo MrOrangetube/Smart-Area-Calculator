@@ -25,11 +25,11 @@ def parallelogramArea(base, height):
     return area
 
 def showResult(shape, area):
-    message = "The area of the " + shape + " is " + str(round(area, 2)) + " square units."
+    message = "The area of the " + shape + " is " + str(round(area, 2)) + " square."
     messagebox.showinfo("Result", message)
 
 def validateInput(text):
-    if text == None:                          # None means the user pressed "Cancel"
+    if text == None:
         return 0, 0
     text = text.strip()                       # remove spaces from the start and end
     dots = 0                                  # counter for decimal points
