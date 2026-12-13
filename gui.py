@@ -19,7 +19,6 @@ def showMainMenu():
     root.destroy()
     return shape
 
-
 def circleMenu():
     root = tk.Tk()
     root.title('Circle Area Calculator')
@@ -41,25 +40,22 @@ def circleMenu():
     def calculate():
         radiusText = radiusEntry.get()
         diameterText = diameterEntry.get()
-        try:
-            if radiusText != '':
-                area = circleArea(float(radiusText), 'radius')
-            elif diameterText != '':
-                area = circleArea(float(diameterText), 'diameter')
-            else:
-                resultLabel.config(text='Enter a radius or a diameter')
-                return
-            resultLabel.config(text='Area = ' + str(round(area, 2)))
-        except ValueError:
-            resultLabel.config(text='Please enter a valid number')
-    calculateButton = tk.Button(root, text='Calculate', width=20,
-                                command=calculate)
-    calculateButton.pack(pady=10)
-    backButton = tk.Button(root, text='Back', font=('Arial', 10), width=20, command=root.destroy)
-    backButton.pack(pady=8)
-    resultLabel.pack(pady=10)
-    root.mainloop()
-
+        
+        if radiusText != '':
+            value, valid = validateInput(radiusText)
+            value_type = 'radius'
+        else:
+            value, valid = validateInput(diameterText)
+            value_type = 'diameter'
+            
+        if valid == 0:
+            resultLabel.config(text='Please enter a positive radius or diameter')
+            return
+            
+        area = circleArea(value, value_type)
+        resultLabel.config(text='')
+        showResult('circle', area)
+        
 def triangleMenu():
     root = tk.Tk()
     root.geometry('750x450')
@@ -91,14 +87,13 @@ def triangleMenu():
         widget.destroy()
 
     if option == 'SAS':
-        names = ['Side a:', 'Side b:', 'Angle C between them (degrees):']
+        names = ['Side a:', 'Side b:', 'Angle C between them (in degrees):']
     elif option == 'SSS':
         names = ['Side a:', 'Side b:', 'Side c:']
     elif option == 'ASA':
-        names = ['Angle A (degrees):', 'Angle B (degrees):', 'Side c between them:']
+        names = ['Angle A (in degrees):', 'Angle B (in degrees):', 'Side c between them:']
     else:
-        names = ['Angle A (degrees):', 'Angle B (degrees):', 'Side a opposite angle A:']
-
+        names = ['Angle A (in degrees):', 'Angle B (in degrees):', 'Side a opposite angle A:']
     title = tk.Label(root, text='Triangle (' + option + ')', font=('Times New Roman', 18, 'bold'))
     title.pack(pady=15)
     entryFrame = tk.Frame(root, relief='sunken', borderwidth=2, padx=20, pady=15)
@@ -120,34 +115,33 @@ def triangleMenu():
         for entry in entries:
             value, valid = validateInput(entry.get())
             if valid == 0:
-                resultLabel.config(text='Enter a positive number in every box')
+                resultLabel.config(text='Please enter a positive number in every box')
                 return
             values.append(value)
 
         if option == 'SAS':
             if values[2] >= 180:
-                resultLabel.config(text='The angle must be less than 180')
+                resultLabel.config(text='The angle must be less than 180 degrees')
                 return
             area = triangleSAS(values[0], values[1], values[2])
         elif option == 'SSS':
             a = values[0]
             b = values[1]
             c = values[2]
-            if a + b <= c or a + c <= b or b + c <= a:
+            if a+b<=c or a+c<=b or b+c<=a:
                 resultLabel.config(text='These sides cannot make a triangle')
                 return
-            area = triangleSSS(a, b, c)
+            area = triangleSSS(a,b,c)
         elif option == 'ASA':
             if values[0] + values[1] >= 180:
-                resultLabel.config(text='The two angles must add up to less than 180')
+                resultLabel.config(text='The two angles must add up to less than 180 degrees')
                 return
             area = triangleASA(values[0], values[1], values[2])
         else:
             if values[0] + values[1] >= 180:
-                resultLabel.config(text='The two angles must add up to less than 180')
+                resultLabel.config(text='The two angles must add up to less than 180 degrees')
                 return
             area = triangleAAS(values[0], values[1], values[2])
-
         resultLabel.config(text='')
         showResult('triangle', area)
 
@@ -209,7 +203,6 @@ def quadrilateralMenu():
         entry.grid(row=row, column=1, pady=5)
         entries.append(entry)
         row = row + 1
-
     resultLabel = tk.Label(root, text='', font=('Arial', 11))
 
     def calculate():
