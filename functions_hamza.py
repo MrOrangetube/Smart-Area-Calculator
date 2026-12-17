@@ -37,7 +37,7 @@ def triangleAAS(angle_A: float, angle_B: float, side_a: float) -> float:
 
 def triangleMenu():
     root = tk.Tk()
-    root.geometry('750x450')
+    root.geometry('750x500')
     root.title('Triangle Area Calculator')
     choice = tk.StringVar()
     root.protocol('WM_DELETE_WINDOW', lambda: choice.set(''))

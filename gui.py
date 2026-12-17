@@ -23,7 +23,7 @@ def readHistory(filename):
 
 def showMainMenu():
     root = tk.Tk()
-    root.geometry('600x450')
+    root.geometry('500x350')
     root.title('Smart Area Calculator')
     choice = tk.StringVar()
     root.protocol('WM_DELETE_WINDOW', lambda: choice.set(''))
@@ -45,7 +45,7 @@ def showMainMenu():
 def circleMenu():
     root = tk.Tk()
     root.title('Circle Area Calculator')
-    root.geometry('600x450')
+    root.geometry('750x450')
     title = tk.Label(root, text='Circle area', font=('Arial', 16))
     title.pack(pady=15)
     entryFrame = tk.Frame(root, relief='sunken', borderwidth=2, padx=20, pady=15)
@@ -63,6 +63,10 @@ def circleMenu():
     def calculate():
         radiusText = radiusEntry.get()
         diameterText = diameterEntry.get()
+
+        if radiusText != '' and diameterText != '':
+            resultLabel.config(text='Please enter either a radius or a diameter, not both')
+            return
 
         if radiusText != '':
             value, valid = validateInput(radiusText)

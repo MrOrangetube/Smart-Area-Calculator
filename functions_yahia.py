@@ -52,7 +52,7 @@ def saveResult(shape, area, filename):
 
 def quadrilateralMenu():
     root = tk.Tk()
-    root.geometry('750x450')
+    root.geometry('750x500')
     root.title('Quadrilateral Area Calculator')
     choice = tk.StringVar()
     root.protocol('WM_DELETE_WINDOW', lambda: choice.set(''))
