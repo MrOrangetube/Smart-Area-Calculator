@@ -20,13 +20,6 @@ The program starts with the title **Smart Area Calculator** and asks the user to
 | **Triangle** | Two sides with the angle between them, three sides, two angles with the side between them, or two angles and a non-included side |
 | **Quadrilateral** | Square, Rectangle, Rhombus or Parallelogram |
 
-## Requirements
-
-- Python 3
-- tkinter (included with most Python installations; on some Linux systems install it with `sudo apt install python3-tk`)
-
-No other packages are needed.
-
 ## How to run
 
 - Run the main file:
