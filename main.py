@@ -1,11 +1,16 @@
-from gui import showMainMenu, circleMenu, triangleMenu, quadrilateralMenu
+from gui import showMainMenu, circleMenu
+from functions_hamza import triangleMenu
+from functions_yahia import quadrilateralMenu
+
 on = 1
 while on == 1:
     shape = showMainMenu()
 
-    if shape == "Circle":
+    if shape == 'Circle':
         circleMenu()
-    elif shape == "Triangle":
+    elif shape == 'Triangle':
         triangleMenu()
-    elif shape == "Quadrilateral":
+    elif shape == 'Quadrilateral':
         quadrilateralMenu()
+    else:
+        on = 0
